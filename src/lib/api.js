@@ -118,7 +118,10 @@ async function fetchWithTimeout(url, options, timeoutMs) {
  */
 function authHeader() {
   const initData = platform.getInitData?.()
-  if (initData) return { Authorization: `tma ${initData}` }
+  if (initData) {
+    const scheme = platform.authScheme || 'tma'
+    return { Authorization: `${scheme} ${initData}` }
+  }
 
   const webUserId = platform.getUser?.()?.web_user_id
   const token = platform.getSessionToken?.()

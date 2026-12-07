@@ -23,7 +23,10 @@ import { isTelegramBackMode } from '../lib/backButtonMode'
  */
 
 function api() {
-  return typeof window === 'undefined' ? null : (window.Telegram?.WebApp ?? null)
+  if (typeof window === 'undefined') return null
+  if (window.Telegram?.WebApp?.initData) return window.Telegram.WebApp
+  if (window.WebApp?.initData) return window.WebApp
+  return window.Telegram?.WebApp ?? window.WebApp ?? null
 }
 
 function safely(action, label) {
