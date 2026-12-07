@@ -1,5 +1,5 @@
 const AUTH_STATUSES = new Set(['unknown', 'anonymous', 'authenticated', 'expired', 'error'])
-const AUTH_PROVIDERS = new Set(['telegram', 'web', 'native'])
+const AUTH_PROVIDERS = new Set(['telegram', 'max', 'web', 'native'])
 
 function normalizeSession(session) {
   if (!session || typeof session !== 'object') {

@@ -1,4 +1,5 @@
 import { telegramAdapter, earlyInitTelegram } from './telegram.adapter'
+import { maxAdapter, earlyInitMax } from './max.adapter'
 import { webAdapter } from './web.adapter'
 import { installZoomGuard } from './zoomGuard'
 
@@ -17,13 +18,27 @@ function detectPlatform() {
 
   // iOS can preserve a Telegram hash when a Mini App is added to Home Screen.
   // Standalone Safari has no Telegram runtime, so it must use web auth.
-  return !standaloneSafari && (initData || hashHasTelegramData || telegramBridge)
-    ? 'telegram'
-    : 'web'
+  if (!standaloneSafari && (initData || hashHasTelegramData || telegramBridge)) {
+    return 'telegram'
+  }
+
+  // MAX Mini App (https://st.max.ru/js/max-web-app.js -> window.WebApp)
+  const maxInitData = window.WebApp?.initData
+  const hashHasMaxData = window.location?.hash?.includes('WebAppData=')
+  const searchHasMaxPlatform = window.location?.search?.includes('WebAppPlatform=')
+  if (!standaloneSafari && (maxInitData || hashHasMaxData || searchHasMaxPlatform)) {
+    return 'max'
+  }
+
+  return 'web'
 }
 
-export const platform = detectPlatform() === 'telegram' ? telegramAdapter : webAdapter
+const detected = detectPlatform()
+export const platform =
+  detected === 'telegram' ? telegramAdapter : detected === 'max' ? maxAdapter : webAdapter
 export const platformName = platform.name
+export const isMiniApp = platformName === 'telegram' || platformName === 'max'
 
-// Telegram: ready/expand/цвета/запрет свайпа — синхронно, до первого рендера.
+// Telegram/MAX: ready/expand/цвета — синхронно, до первого рендера.
 if (platformName === 'telegram') earlyInitTelegram()
+if (platformName === 'max') earlyInitMax()

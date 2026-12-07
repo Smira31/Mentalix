@@ -366,9 +366,9 @@ jobs:
     # «Функциональная проверка проекта».
     continue-on-error: true
     steps:
-      - name: Verify Timeweb backend health
+      - name: Verify backend health
         env:
-          TIMEWEB_BACKEND_URL: https://api.mentalix.space
+          TIMEWEB_BACKEND_URL: https://mentalix-bot.onrender.com
         run: |
           set -euo pipefail
           response="$(curl --fail --silent --show-error \
