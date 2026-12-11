@@ -156,7 +156,7 @@ function Splash() {
           mt-2
         "
       >
-        выход находится шагами
+        замечай свою жизнь, пока она идёт
       </div>
     </div>
   )
@@ -1052,7 +1052,9 @@ function App() {
     goMentor()
   }, [goMentor])
 
-  const completeOnboarding = useCallback(() => {
+  const [postOnboardingSub, setPostOnboardingSub] = useState(null)
+
+  const completeOnboarding = useCallback((nextAction) => {
     /*
      * The onboarding surface owns the first fullscreen mount. When it is
      * removed, Today can otherwise render in the same batch before App has
@@ -1063,6 +1065,9 @@ function App() {
     setFullscreen(getFullscreenSnapshot())
     // Знакомство пройдено — отметка «просил пройти заново» больше не нужна.
     clearOnboardingResetRequested()
+    if (nextAction === 'checkin' || nextAction === 'evening') {
+      setPostOnboardingSub(nextAction)
+    }
     setOnboardedFlag('1')
   }, [setOnboardedFlag])
 
@@ -1441,7 +1446,7 @@ function App() {
                           user={user}
                           recoveryAllowed={recoveryAllowedAtLaunch}
                           onOpenPractice={openPractice}
-                          initialSub={initialTodaySub}
+                          initialSub={postOnboardingSub || initialTodaySub}
                           returnFlowActive={initialReturnFlow}
                           onReturnFlowEvent={reportReturnFlowEvent}
                           onGoMentor={goMentor}
