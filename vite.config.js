@@ -88,10 +88,8 @@ function privacyFontCss() {
     const pkg = path.resolve('node_modules/@fontsource/onest')
     cachedPrivacyFontCss = PRIVACY_FONT_CSS.map(name => {
       const css = fs.readFileSync(path.resolve(pkg, name), 'utf8')
-      return css.replace(
-        /url\(\.\/files\/([^)]+)\)/g,
-        (match, file) =>
-          `url(data:font/woff2;base64,${fs.readFileSync(path.resolve(pkg, 'files', file)).toString('base64')})`
+      return css.replace(/url\(\.\/files\/([^)]+)\)/g, (match, file) =>
+        `url(data:font/woff2;base64,${fs.readFileSync(path.resolve(pkg, 'files', file)).toString('base64')})`
       )
     }).join('\n')
   } catch {
@@ -231,33 +229,9 @@ function privacyPagePlugin() {
   }
 }
 
-function dayShowcasePagePlugin() {
-  return {
-    name: 'day-showcase-page',
-    // Копируем собранный index.html в dist/day/index.html, чтобы чистый URL
-    // app.mentalix.space/day работал на любом статическом хостинге (включая Amvera)
-    // без зависимости от SPA fallback.
-    writeBundle(options) {
-      const outDir = options.dir || 'dist'
-      const indexPath = path.join(outDir, 'index.html')
-      if (!fs.existsSync(indexPath)) return
-      const html = fs.readFileSync(indexPath, 'utf8')
-      fs.writeFileSync(path.join(outDir, 'day.html'), html)
-      fs.mkdirSync(path.join(outDir, 'day'), { recursive: true })
-      fs.writeFileSync(path.join(outDir, 'day', 'index.html'), html)
-    },
-  }
-}
-
 export default defineConfig({
   base: globalThis.process?.env?.GITHUB_PAGES === 'true' ? '/Mentalix/' : '/',
-  plugins: [
-    react(),
-    fontPreloadPlugin(),
-    uiLabDecisionWriter(),
-    privacyPagePlugin(),
-    dayShowcasePagePlugin(),
-  ],
+  plugins: [react(), fontPreloadPlugin(), uiLabDecisionWriter(), privacyPagePlugin()],
   define: {
     'import.meta.env.VERCEL_ENV': JSON.stringify(globalThis.process?.env?.VERCEL_ENV || ''),
   },

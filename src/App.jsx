@@ -115,7 +115,6 @@ const Library = lazyWithRetry(() => import('./screens/Library'))
 
 // Код панели попадает в сеть только после проверки демо и отсутствия Telegram.
 const DemoPanel = lazyWithRetry(() => import('./components/DemoPanel'))
-const DayIn4FramesScreen = lazyWithRetry(() => import('./features/dayIn4Frames/DayIn4FramesScreen'))
 
 /* ============================================================
    SPLASH
@@ -1649,21 +1648,6 @@ function ErrorTest() {
 
 export default function AppRoot() {
   const errorTest = new URLSearchParams(window.location.search).get('error_test') === '1'
-  const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
-  const dayShowcaseRequested =
-    pathname === '/day' ||
-    pathname === '/day.html' ||
-    new URLSearchParams(window.location.search).get('day') === '1'
-
-  if (dayShowcaseRequested) {
-    return (
-      <ErrorBoundary>
-        <Suspense fallback={<div className="min-h-[100dvh] bg-emerald-deep" />}>
-          <DayIn4FramesScreen />
-        </Suspense>
-      </ErrorBoundary>
-    )
-  }
 
   return <ErrorBoundary>{errorTest ? <ErrorTest /> : <App />}</ErrorBoundary>
 }
