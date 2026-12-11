@@ -9,10 +9,41 @@
 // Точно совпадает с MAX_USER_ID_OFFSET в backend/max_auth.py (mentalix-bot).
 export const MAX_USER_ID_OFFSET = 7_000_000_000_000_000
 const MAX_RAW_USER_ID_LIMIT = 1_000_000_000_000_000
+const DEFAULT_BG_HEX = '#050403'
 
 function getMaxWebApp() {
   if (typeof window === 'undefined') return null
   return window.WebApp ?? null
+}
+
+function readAppBackground() {
+  try {
+    const channels = getComputedStyle(document.documentElement)
+      .getPropertyValue('--c-bg')
+      .trim()
+      .split(/\s+/)
+      .map(Number)
+    if (channels.length === 3 && channels.every(c => Number.isFinite(c) && c >= 0 && c <= 255)) {
+      return `#${channels.map(c => c.toString(16).padStart(2, '0')).join('')}`
+    }
+  } catch {
+    // нет DOM/стилей — берём тёмный фон приложения по умолчанию
+  }
+  return DEFAULT_BG_HEX
+}
+
+function applyMaxChromeColors(webApp, bgHex) {
+  if (!webApp || !bgHex) return
+  const run = action => {
+    try {
+      action()
+    } catch {
+      // не все клиенты MAX поддерживают окраску шапки/фона — не критично
+    }
+  }
+  run(() => webApp.setHeaderColor?.(bgHex))
+  run(() => webApp.setBackgroundColor?.(bgHex))
+  run(() => webApp.setBottomBarColor?.(bgHex))
 }
 
 function parseUserFromInitData(initData) {
@@ -43,6 +74,7 @@ export function earlyInitMax() {
   earlyInitDone = true
   const webApp = getMaxWebApp()
   if (!webApp) return
+  const bg = readAppBackground()
   const run = action => {
     try {
       action()
@@ -52,6 +84,9 @@ export function earlyInitMax() {
   }
   run(() => webApp.ready?.())
   run(() => webApp.expand?.())
+  run(() => webApp.requestFullscreen?.())
+  run(() => webApp.disableVerticalSwipes?.())
+  applyMaxChromeColors(webApp, bg)
 }
 
 export const maxAdapter = {
@@ -62,8 +97,8 @@ export const maxAdapter = {
     earlyInitMax()
   },
 
-  setThemeColors() {
-    // MAX Bridge SDK управляет темой на стороне клиента
+  setThemeColors(bgHex) {
+    applyMaxChromeColors(getMaxWebApp(), bgHex || readAppBackground())
   },
 
   getUser() {

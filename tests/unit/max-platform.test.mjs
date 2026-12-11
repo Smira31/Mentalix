@@ -1,7 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
-import { MAX_USER_ID_OFFSET, maxAdapter, toMaxAppUserId } from '../../src/platform/max.adapter.js'
+import {
+  MAX_USER_ID_OFFSET,
+  earlyInitMax,
+  maxAdapter,
+  toMaxAppUserId,
+} from '../../src/platform/max.adapter.js'
 import { createAuthPort } from '../../src/auth/authPort.js'
 
 test('toMaxAppUserId maps positive MAX ids into JS-safe namespace without collisions', () => {
@@ -46,6 +51,38 @@ test('maxAdapter reads user, initData and start_param from window.WebApp', async
     assert.equal(session.status, 'authenticated')
     assert.equal(session.provider, 'max')
     assert.equal(session.userId, MAX_USER_ID_OFFSET + 42001)
+  } finally {
+    globalThis.window = previousWindow
+  }
+})
+
+test('maxAdapter applies dark chrome colors and requests fullscreen safely', () => {
+  const previousWindow = globalThis.window
+  const calls = []
+
+  globalThis.window = {
+    WebApp: {
+      ready: () => calls.push('ready'),
+      expand: () => calls.push('expand'),
+      requestFullscreen: () => calls.push('requestFullscreen'),
+      disableVerticalSwipes: () => calls.push('disableVerticalSwipes'),
+      setHeaderColor: color => calls.push(`header:${color}`),
+      setBackgroundColor: color => calls.push(`bg:${color}`),
+      setBottomBarColor: color => calls.push(`bottom:${color}`),
+    },
+    location: { search: '', hash: '' },
+  }
+
+  try {
+    earlyInitMax()
+    maxAdapter.setThemeColors('#050403')
+
+    assert.ok(calls.includes('ready'))
+    assert.ok(calls.includes('expand'))
+    assert.ok(calls.includes('requestFullscreen'))
+    assert.ok(calls.includes('header:#050403'))
+    assert.ok(calls.includes('bg:#050403'))
+    assert.ok(calls.includes('bottom:#050403'))
   } finally {
     globalThis.window = previousWindow
   }
