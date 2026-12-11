@@ -368,7 +368,7 @@ jobs:
     steps:
       - name: Verify backend health
         env:
-          TIMEWEB_BACKEND_URL: https://mentalix-bot.onrender.com
+          TIMEWEB_BACKEND_URL: https://api.mentalix.space
         run: |
           set -euo pipefail
           response="$(curl --fail --silent --show-error \
