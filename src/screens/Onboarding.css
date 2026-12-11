@@ -1,173 +1,167 @@
+/* Card System v2 · 1-screen newcomer entry (тёмная тема через CSS-токены) */
+
 .mx-onboarding-step {
-  animation: mx-onboarding-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: mx-onboarding-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
   will-change: opacity;
 }
 
-.mx-onboarding-intro-copy {
+.mx-onboarding-welcome {
+  margin: 0 auto;
+  padding-top: 28px;
+  padding-bottom: 24px;
+  gap: 24px;
+}
+
+.mx-onboarding-hero {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px; /* spacing between title, description, and button handled by flex gap */
+  text-align: center;
+  gap: 8px;
 }
 
-.mx-onboarding-intro-step {
-  transform: translateY(-18px);
+.mx-onboarding-owl {
+  margin-bottom: 10px;
 }
 
-.mx-onboarding-intro-copy h2 {
-  margin: 0;
+.mx-onboarding-eyebrow {
+  font-family: var(--font-meta, 'Manrope', sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: rgb(var(--c-faint));
 }
 
-.mx-onboarding-intro-copy p {
-  margin: 0;
+.mx-onboarding-greeting {
+  margin: 2px 0 0;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.mx-onboarding-progress-dot {
+.mx-onboarding-lead {
+  margin: 4px 0 0;
+  max-width: 280px;
+  font-size: 14px;
+  line-height: 1.48;
+}
+
+/* Одна оболочка на карточку: без рамки в рамке, без градиентов и inset-подсветок */
+.mx-onboarding-card {
+  width: 100%;
+  background: rgb(var(--c-card));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  text-align: left;
+}
+
+.mx-onboarding-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-meta, 'Manrope', sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgb(var(--c-muted));
+}
+
+.mx-onboarding-card__dot {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: rgb(var(--c-text) / 0.15);
-  transform: scale(0.82);
-  transition:
-    background-color 220ms ease-out,
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.mx-onboarding-progress-dot[data-complete='true'] {
   background: rgb(var(--c-gold));
-  transform: scale(1);
+  flex-shrink: 0;
 }
 
-.mx-onboarding-option {
-  background: rgb(var(--c-card));
+.mx-onboarding-card__title {
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.mx-onboarding-card__desc {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.48;
+}
+
+.mx-onboarding-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.mx-onboarding-primary {
+  width: 100%;
+  font-size: 15px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+
+.mx-onboarding-primary:active {
+  transform: scale(0.97);
+}
+
+.mx-onboarding-secondary {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  background: transparent;
+  color: rgb(var(--c-muted));
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease;
+}
+
+.mx-onboarding-secondary:active {
+  transform: scale(0.97);
   color: rgb(var(--c-text));
-  transition:
-    background-color 220ms ease-out,
-    color 220ms ease-out,
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mx-onboarding-option[data-selected='true'] {
-  background: rgb(var(--c-text));
-  color: rgb(var(--c-bg));
+.mx-onboarding-legal {
+  margin: 4px 0 0;
+  max-width: 300px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.45;
+  color: rgb(var(--c-faint));
 }
 
-.mx-onboarding-option:active {
-  transform: scale(0.985);
-}
-
-.mx-onboarding-proof {
-  animation: mx-onboarding-proof 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.mx-onboarding-reminder,
-.mx-onboarding-reminder-check {
-  transition:
-    background-color 220ms ease-out,
-    color 220ms ease-out,
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.mx-onboarding-reminder:active {
-  transform: scale(0.985);
-}
-
-/*
- * The fullscreen surface reserves Telegram's header controls before laying
- * out the scroll area. On a 320x568 viewport the regular rhythm is taller
- * than the remaining 460px, so these static question screens become
- * scrollable. Keep the normal rhythm on larger phones and compact only the
- * low-height range where the content must fit in one frame.
- */
-@media (max-height: 600px) {
-  .mx-onboarding-question-step {
-    padding-top: 16px;
-    padding-bottom: 16px;
+@media (max-height: 640px) {
+  .mx-onboarding-welcome {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    gap: 14px;
   }
 
-  .mx-onboarding-question-step > h2 + p {
-    margin-top: 8px;
-    margin-bottom: 16px;
+  .mx-onboarding-owl {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 4px;
   }
 
-  .mx-onboarding-option-list > * + *,
-  .mx-onboarding-reminder-list > * + * {
-    margin-top: 6px;
+  .mx-onboarding-greeting {
+    font-size: 24px;
   }
 
-  .mx-onboarding-option,
-  .mx-onboarding-reminder {
-    padding-top: 10px;
-    padding-bottom: 10px;
+  .mx-onboarding-card {
+    padding: 16px;
   }
 
-  .mx-onboarding-reminder {
-    padding-top: 6px;
-    padding-bottom: 6px;
+  .mx-onboarding-primary {
+    padding-top: 13px;
+    padding-bottom: 13px;
   }
-
-  .mx-onboarding-question-step > p:last-of-type {
-    margin-top: 12px;
-  }
-
-  .mx-onboarding-question-step > .cta-pill {
-    margin-top: 16px;
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-}
-
-.mx-onboarding-plan-card {
-  opacity: 0.34;
-  transform: translate3d(0, 7px, 0);
-  transition:
-    opacity 260ms ease-out,
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-.mx-onboarding-plan-card[data-revealed='true'] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-.mx-onboarding-plan-check {
-  color: rgb(var(--c-gold));
-  opacity: 0;
-  transform: scale(0.94);
-  transition:
-    opacity 200ms ease-out,
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.mx-onboarding-plan-check[data-revealed='true'] {
-  opacity: 1;
-  transform: scale(1);
 }
 
 @keyframes mx-onboarding-enter {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes mx-onboarding-proof {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 4px, 0);
-  }
-
-  to {
-    opacity: 0.7;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes mx-onboarding-fade {
   from {
     opacity: 0;
   }
@@ -177,14 +171,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mx-onboarding-step,
-  .mx-onboarding-proof {
-    animation: mx-onboarding-fade 160ms ease-out both !important;
-  }
-
-  .mx-onboarding-plan-card,
-  .mx-onboarding-plan-check {
-    transform: none !important;
-    transition-duration: 120ms !important;
+  .mx-onboarding-step {
+    animation-duration: 120ms !important;
   }
 }

@@ -54,9 +54,9 @@ test('Восстановление серии: спокойная формули
   assert.match(streakRecovery, /Вчерашний день уже нельзя вернуть/)
 })
 
-test('Онбординг: кнопка data-testid="onboarding-enter" называется «Начать»', () => {
-  const enterButton = onboarding.match(/data-testid="onboarding-enter"[\s\S]{0,300}?<\/button>/)
-  assert.ok(enterButton, 'кнопка onboarding-enter должна остаться')
-  assert.match(enterButton[0], />\s*Начать\s*</)
-  assert.doesNotMatch(enterButton[0], /Войти/)
+test('Онбординг: кнопка data-testid="onboarding-start" зовёт начать, а не «Войти»', () => {
+  const startButton = onboarding.match(/data-testid="onboarding-start"[\s\S]{0,300}?<\/button>/)
+  assert.ok(startButton, 'кнопка onboarding-start должна остаться')
+  assert.match(startButton[0], /Начать первый шаг/)
+  assert.doesNotMatch(startButton[0], /Войти/)
 })

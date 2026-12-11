@@ -108,11 +108,11 @@ test('единый источник: demoMode.js использует DEFAULT_RE
   assert.doesNotMatch(source, /review_hour\s*\?\?\s*19\b/)
 })
 
-test('единый источник: Onboarding.jsx задаёт review_hour при онбординге', async () => {
+test('единый источник: Onboarding.jsx использует DEFAULT_REVIEW_HOUR без хардкода 19', async () => {
   const source = await readFile(
     new URL('../../src/screens/Onboarding.jsx', import.meta.url),
     'utf8'
   )
   assert.match(source, /DEFAULT_REVIEW_HOUR/)
-  assert.match(source, /review_hour:\s*DEFAULT_REVIEW_HOUR/)
+  assert.doesNotMatch(source, /hour\s*>=\s*19\b/)
 })

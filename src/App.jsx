@@ -156,7 +156,7 @@ function Splash() {
           mt-2
         "
       >
-        выход находится шагами
+        замечай свою жизнь, пока она идёт
       </div>
     </div>
   )
@@ -448,10 +448,12 @@ function App() {
 
   const searchParams = new URLSearchParams(window.location.search)
   const {
-    sub: initialTodaySub,
+    sub: parsedTodaySub,
     returnFlow: initialReturnFlow,
     practicesSub: initialPracticesSub,
   } = parseContextualDeepLink(window.location.search, platform.getStartParam?.())
+  const [postOnboardingSub, setPostOnboardingSub] = useState(null)
+  const initialTodaySub = postOnboardingSub || parsedTodaySub
   const initialTab = isRemovedLibraryAddress(new URL(window.location.href))
     ? 'library'
     : initialTodaySub
@@ -1052,7 +1054,7 @@ function App() {
     goMentor()
   }, [goMentor])
 
-  const completeOnboarding = useCallback(() => {
+  const completeOnboarding = useCallback((nextAction) => {
     /*
      * The onboarding surface owns the first fullscreen mount. When it is
      * removed, Today can otherwise render in the same batch before App has
@@ -1063,6 +1065,9 @@ function App() {
     setFullscreen(getFullscreenSnapshot())
     // Знакомство пройдено — отметка «просил пройти заново» больше не нужна.
     clearOnboardingResetRequested()
+    if (nextAction === 'checkin' || nextAction === 'evening') {
+      setPostOnboardingSub(nextAction)
+    }
     setOnboardedFlag('1')
   }, [setOnboardedFlag])
 
