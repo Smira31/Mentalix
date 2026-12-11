@@ -1,4 +1,4 @@
-/* Card System v2 · 1-screen newcomer entry (тёмная тема #050403 / #090909, 1 акцентная точка #EDBD60) */
+/* Card System v2 · 1-screen newcomer entry (тёмная тема через CSS-токены) */
 
 .mx-onboarding-step {
   animation: mx-onboarding-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;

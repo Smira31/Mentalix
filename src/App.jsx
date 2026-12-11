@@ -448,10 +448,12 @@ function App() {
 
   const searchParams = new URLSearchParams(window.location.search)
   const {
-    sub: initialTodaySub,
+    sub: parsedTodaySub,
     returnFlow: initialReturnFlow,
     practicesSub: initialPracticesSub,
   } = parseContextualDeepLink(window.location.search, platform.getStartParam?.())
+  const [postOnboardingSub, setPostOnboardingSub] = useState(null)
+  const initialTodaySub = postOnboardingSub || parsedTodaySub
   const initialTab = isRemovedLibraryAddress(new URL(window.location.href))
     ? 'library'
     : initialTodaySub
@@ -1052,8 +1054,6 @@ function App() {
     goMentor()
   }, [goMentor])
 
-  const [postOnboardingSub, setPostOnboardingSub] = useState(null)
-
   const completeOnboarding = useCallback((nextAction) => {
     /*
      * The onboarding surface owns the first fullscreen mount. When it is
@@ -1446,7 +1446,7 @@ function App() {
                           user={user}
                           recoveryAllowed={recoveryAllowedAtLaunch}
                           onOpenPractice={openPractice}
-                          initialSub={postOnboardingSub || initialTodaySub}
+                          initialSub={initialTodaySub}
                           returnFlowActive={initialReturnFlow}
                           onReturnFlowEvent={reportReturnFlowEvent}
                           onGoMentor={goMentor}
